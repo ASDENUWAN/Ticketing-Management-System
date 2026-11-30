@@ -14,10 +14,15 @@ import UsersPage from "./features/users/UsersPage";
 import RolesPage from "./features/roles/RolesPage";
 import PermissionsPage from "./features/permissions/PermissionsPage";
 import CategoriesPage from "./features/categories/CategoriesPage";
-import ProfilePage from "./features/profile/ProfilePage";
 
 import SystemsPage from "./features/systems/SystemsPage";
 import MySystemsPage from "./features/systems/MySystemsPage";
+
+import ProfilePage from "./features/profile/ProfilePage";
+
+import CreateTicketPage from "./features/tickets/CreateTicketPage";
+import MyTicketsPage from "./features/tickets/MyTicketsPage";
+import TicketDetailsPage from "./features/tickets/TicketDetailsPage";
 
 function GuestRoute({ children }) {
   const { user, loading } = useAuth();
@@ -27,6 +32,7 @@ function GuestRoute({ children }) {
       <div className="flex min-h-screen items-center justify-center bg-app-bg">
         <div
           role="status"
+          aria-label="Loading"
           className="h-10 w-10 animate-spin rounded-full border-4 border-red-100 border-t-brand"
         />
       </div>
@@ -50,10 +56,13 @@ export default function App() {
 
       <Route element={<ProtectedRoute />}>
         <Route element={<DashboardLayout />}>
+          {/* Dashboard */}
           <Route index element={<DashboardPage />} />
 
+          {/* My Profile */}
           <Route path="profile" element={<ProfilePage />} />
 
+          {/* User Management */}
           <Route
             path="users"
             element={
@@ -63,6 +72,7 @@ export default function App() {
             }
           />
 
+          {/* Role Management */}
           <Route
             path="roles"
             element={
@@ -72,6 +82,7 @@ export default function App() {
             }
           />
 
+          {/* Permission Management */}
           <Route
             path="permissions"
             element={
@@ -81,6 +92,7 @@ export default function App() {
             }
           />
 
+          {/* Category Management */}
           <Route
             path="categories"
             element={
@@ -90,10 +102,10 @@ export default function App() {
             }
           />
 
-          {/* All logged-in users */}
+          {/* My Systems */}
           <Route path="my-systems" element={<MySystemsPage />} />
 
-          {/* Authorized system administrators */}
+          {/* System Management */}
           <Route
             path="systems"
             element={
@@ -102,6 +114,20 @@ export default function App() {
               </PermissionRoute>
             }
           />
+
+          {/*
+            Requester Ticket Management
+
+            All authenticated users can access
+            these pages. Laravel validates the
+            selected system and ticket type.
+          */}
+
+          <Route path="tickets/new" element={<CreateTicketPage />} />
+
+          <Route path="my-tickets" element={<MyTicketsPage />} />
+
+          <Route path="tickets/:ticketId" element={<TicketDetailsPage />} />
         </Route>
       </Route>
 
